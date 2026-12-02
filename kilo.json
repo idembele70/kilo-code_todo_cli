@@ -1,0 +1,7 @@
+{
+  "agents": {
+    "plan": {
+      "permissions": ["edit"]
+    }
+  }
+}
