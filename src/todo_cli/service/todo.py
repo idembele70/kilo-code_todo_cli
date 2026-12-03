@@ -46,3 +46,13 @@ def mark_done(path, task_id):
             save_tasks(path, tasks)
             return task
     raise ValueError(f"Tâche N°{task_id} introuvable")
+
+
+def delete_task(path, task_id):
+    tasks = load_tasks(path)
+    for index, task in enumerate(tasks):
+        if task["id"] == task_id:
+            deleted = tasks.pop(index)
+            save_tasks(path, tasks)
+            return deleted
+    raise ValueError(f"Tâche N°{task_id} introuvable")
