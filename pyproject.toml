@@ -1,0 +1,17 @@
+[project]
+name = "todo-cli"
+version = "0.1.0"
+description = "Application CLI de gestion de tâches (todo) en Python"
+requires-python = ">=3.9"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+todo = "todo_cli.cli.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
