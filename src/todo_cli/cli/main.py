@@ -2,7 +2,7 @@ import argparse
 import os
 import sys
 
-from ..service.todo import add_task, list_tasks
+from ..service.todo import add_task, list_tasks, mark_done
 
 
 def _default_path():
@@ -24,6 +24,9 @@ def main(argv=None):
 
     subparsers.add_parser("list", help="Lister les tâches")
 
+    parser_done = subparsers.add_parser("done", help="Marquer une tâche comme terminée")
+    parser_done.add_argument("id", type=int, help="ID de la tâche")
+
     args = parser.parse_args(argv)
 
     if not args.command:
@@ -43,6 +46,10 @@ def main(argv=None):
             else:
                 for task in tasks:
                     print(_format_task(task))
+        elif args.command == "done":
+            task = mark_done(path, args.id)
+            status = "x" if task["done"] else " "
+            print(f"Tâche {task['id']} | [{status}] {task['title']}")
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 1

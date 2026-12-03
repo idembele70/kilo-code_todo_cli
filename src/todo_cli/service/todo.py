@@ -36,3 +36,13 @@ def add_task(path, title):
 
 def list_tasks(path):
     return load_tasks(path)
+
+
+def mark_done(path, task_id):
+    tasks = load_tasks(path)
+    for task in tasks:
+        if task["id"] == task_id:
+            task["done"] = not task["done"]
+            save_tasks(path, tasks)
+            return task
+    raise ValueError(f"Tâche N°{task_id} introuvable")
