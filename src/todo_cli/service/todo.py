@@ -27,7 +27,7 @@ def add_task(path, title):
         "id": _next_id(tasks),
         "title": title.strip(),
         "done": False,
-        "created_at": datetime.now(timezone.utc).date(),
+        "created_at": datetime.now(timezone.utc).date().isoformat(),
     }
     tasks.append(task)
     save_tasks(path, tasks)
