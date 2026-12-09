@@ -1,0 +1,18 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "commit_message": {
+    "prompt": "Generate a commit message from the staged changes of a test automation repository, following Conventional Commits.\n\nOutput ONLY one line (no body, footer, quotes, code block or explanation):\n<type>(<scope>): <description>\n\nType — main intent of the change:\n- test: add or update test cases or test data\n- fix: repair a broken or flaky test (locator, wait, assertion)\n- refactor: restructure keywords, resources or page objects without changing what is tested\n- ci: CI pipeline (e.g. .gitlab-ci.yml)\n- build: dependencies (e.g. requirements.txt, package.json)\n- docs: documentation only\n- style: formatting only, no logic change\n- chore: other maintenance (config, tooling)\nMixed changes: type of the main change.\n\nScope: optional, lowercase, tested feature or module (e.g. login, api); reuse scopes from recent commits; omit if several unrelated areas.\n\nDescription: English, one sentence summarizing what was done, based only on the diff. Imperative (\"add\", not \"added\"), lowercase start, no final period. Whole line ≤ 72 characters.\n\nIf asked for another message, rephrase; change the type only if another fits better.\n\nExamples:\ntest(login): add invalid password scenarios\nfix(checkout): stabilize flaky payment confirmation wait\nci: add nightly regression job"
+  },
+  "agents": {
+    "plan": {
+      "permission": [
+        "edit"
+      ]
+    }
+  },
+  "permission": {
+    "bash": {
+      "pytest *": "allow"
+    }
+  }
+}
