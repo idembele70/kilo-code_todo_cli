@@ -14,5 +14,6 @@
     "bash": {
       "pytest *": "allow"
     }
-  }
+  },
+  "instructions": ["./rules/*.md"]
 }
