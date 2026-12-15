@@ -8,6 +8,7 @@ from todo_cli.service.todo import (
     list_tasks,
     mark_done,
     delete_task,
+    clear_tasks,
 )
 
 
@@ -82,3 +83,26 @@ def test_list_tasks_retourne_toutes_les_taches():
         assert len(tasks) == 2
         assert tasks[0]["title"] == "Tâche un"
         assert tasks[1]["title"] == "Tâche deux"
+
+
+def test_clear_tasks_supprime_plusieurs_taches():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        path = Path(tmpdir) / "tasks.json"
+        t1 = add_task(str(path), "Tâche un")
+        t2 = add_task(str(path), "Tâche deux")
+        t3 = add_task(str(path), "Tâche trois")
+        deleted = clear_tasks(str(path), [t1["id"], t3["id"]])
+        assert len(deleted) == 2
+        assert deleted[0]["id"] == t1["id"]
+        assert deleted[1]["id"] == t3["id"]
+        remaining = list_tasks(str(path))
+        assert len(remaining) == 1
+        assert remaining[0]["id"] == t2["id"]
+
+
+def test_clear_tasks_tache_inexistante_leve_erreur():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        path = Path(tmpdir) / "tasks.json"
+        add_task(str(path), "Tâche un")
+        with pytest.raises(ValueError, match=r"Tâche N°999 introuvable"):
+            clear_tasks(str(path), [1, 999])

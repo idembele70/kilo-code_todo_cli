@@ -56,3 +56,17 @@ def delete_task(path, task_id):
             save_tasks(path, tasks)
             return deleted
     raise ValueError(f"Tâche N°{task_id} introuvable")
+
+
+def clear_tasks(path, task_ids):
+    tasks = load_tasks(path)
+    deleted = []
+    for task_id in task_ids:
+        for index, task in enumerate(tasks):
+            if task["id"] == task_id:
+                deleted.append(tasks.pop(index))
+                break
+        else:
+            raise ValueError(f"Tâche N°{task_id} introuvable")
+    save_tasks(path, tasks)
+    return deleted

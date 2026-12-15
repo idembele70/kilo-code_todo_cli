@@ -2,7 +2,7 @@ import argparse
 import os
 import sys
 
-from ..service.todo import add_task, list_tasks, mark_done, delete_task
+from ..service.todo import add_task, list_tasks, mark_done, delete_task, clear_tasks
 
 
 def _default_path():
@@ -30,6 +30,9 @@ def main(argv=None):
     parser_delete = subparsers.add_parser("delete", help="Supprimer une tâche")
     parser_delete.add_argument("id", type=int, help="ID de la tâche")
 
+    parser_clear = subparsers.add_parser("clear", help="Supprimer plusieurs tâches")
+    parser_clear.add_argument("ids", type=int, nargs="+", help="IDs des tâches à supprimer")
+
     args = parser.parse_args(argv)
 
     if not args.command:
@@ -56,6 +59,10 @@ def main(argv=None):
         elif args.command == "delete":
             task = delete_task(path, args.id)
             print(f"Tâche {task['id']} supprimée : {task['title']}")
+        elif args.command == "clear":
+            deleted = clear_tasks(path, args.ids)
+            for task in deleted:
+                print(f"Tâche {task['id']} supprimée : {task['title']}")
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 1
