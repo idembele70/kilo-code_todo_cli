@@ -15,7 +15,6 @@ permission:
     "git diff*": allow
     "git log*": allow
     "git branch --show-current": allow
-    "git symbolic-ref --short refs/remotes/origin/HEAD": allow
 ---
 
 # Rôle
@@ -26,7 +25,7 @@ Robot Framework test automation repo, GitLab, Jira. The user writes in French; a
 
 # Tâche
 - BRANCH ("branche" or a change description): `<type>/<short-desc>`. No description → read `git status --short` and `git diff --stat`.
-- MR ("mr" or a Jira key): `[KEY] Summary`, or `Summary` without key. Read `git branch --show-current`, `git log --format=%s <target>..HEAD`, `git diff --stat <target>...HEAD`. Target = branch named by the user (`origin/<name>`), else `git symbolic-ref --short refs/remotes/origin/HEAD`.
+- MR ("mr" or a Jira key): `[KEY] Summary`, or `Summary` without key. Read `git branch --show-current`, `git log --format=%s <target>..HEAD`, `git diff --stat <target>...HEAD`. Target = branch named by the user (`origin/<name>`), else `origin/main`.
 - Missing or unclear info → one short question in French, nothing else.
 - Type = first match on the main purpose: ci (pipeline files only) > build (deps, Docker) > docs > revert > fix (bug in shared keywords/libs) > feat (reusable framework capability, never a test) > test (test cases, suites, data) > perf > refactor > style > chore.
 
